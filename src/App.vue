@@ -1,45 +1,21 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-import { onMounted } from 'vue'
-import Foods from './components/Foods.vue'
-
-onMounted(async () => {
-  const response = await axios.get('http://127.0.0.1:8000/foods/')
-  console.log(response.data)
-})
-
+import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
-  <Foods />
+  <div class="container py-4">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary mb-4 rounded">
+      <div class="container-fluid">
+        <RouterLink class="navbar-brand" to="/">Kalorien-Tracker</RouterLink>
+        <div class="navbar-nav">
+          <RouterLink class="nav-link" to="/">Lebensmittel</RouterLink>
+          <RouterLink class="nav-link" to="/login">Login</RouterLink>
+          <RouterLink class="nav-link" to="/foods/new">Neues Lebensmittel</RouterLink>
+        </div>
+      </div>
+    </nav>
+    
+
+    <RouterView />
+  </div>
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>

@@ -1,5 +1,8 @@
 <script setup>
+import Meals from './Meals.vue'
+
 defineProps({
+  id: Number,
   name: String,
   kalorien: Number,
   protein: Number,
@@ -16,6 +19,7 @@ defineProps({
       <p class="card-text">
         Protein: {{ protein }}g | Kohlenhydrate: {{ kohlenhydrate }}g | Fett: {{ fett }}g
       </p>
+      <Meals :food-id="id" />
     </div>
   </div>
 </template>

@@ -5,7 +5,7 @@ import FoodItem from './FoodItem.vue'
 const foods = ref([])
 
 onMounted(async () => {
-  const response = await axios.get('http://127.0.0.1:8000/foods/')
+  const response = await axios.get('/foods/')
   foods.value = response.data
 })
 </script>
@@ -17,6 +17,7 @@ onMounted(async () => {
       <FoodItem
         v-for="food in foods"
         :key="food.id"
+        :id="food.id"
         :name="food.name"
         :kalorien="food.kalorien"
         :protein="food.protein"
